@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Teacher — learn to code by making things</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Ctext x='16' y='22' font-size='13' text-anchor='middle' fill='white' font-family='monospace'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0b16; --panel:#151227; --panel2:#1c1836; --line:#2c2750;
+  --text:#eceaf6; --mut:#9d97c0; --vio:#8b5cf6; --cyn:#22d3ee;
+  --ok:#34d399; --bad:#f87171;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:radial-gradient(1100px 560px at 75% -10%, #241a4d, transparent), var(--bg);
+  color:var(--text); font-family:Outfit,system-ui,sans-serif; min-height:100vh;
+}
+a{color:var(--cyn)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;padding:18px 0 0}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);
+  font-family:inherit;font-weight:800;font-size:19px;cursor:pointer;letter-spacing:.01em}
+.logo .dot{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  font-weight:700;font-family:'JetBrains Mono',monospace;font-size:13px;color:#fff}
+.hero{padding:58px 0 26px}
+.hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
+.hero h1 .grad{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:17px;max-width:640px;line-height:1.6;margin:0}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);margin:34px 0 12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:11px 20px;
+  cursor:pointer;color:var(--text);font-size:15px;font-family:inherit;transition:.15s}
+.chip:hover{border-color:var(--vio);transform:translateY(-1px)}
+.chip small{color:var(--mut);font-size:12px;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 50px}
+.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:16px;padding:18px;cursor:pointer;transition:.15s;text-align:left;color:var(--text);font-family:inherit}
+.card:hover{transform:translateY(-3px);border-color:var(--vio);box-shadow:0 10px 30px rgba(139,92,246,.15)}
+.card .dot{width:40px;height:40px;border-radius:12px;font-size:15px}
+.card h3{margin:12px 0 4px;font-size:18px}
+.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+.card .badge{display:inline-block;margin-top:10px;font-size:12px;color:#c4b5fd;background:rgba(139,92,246,.15);
+  border:1px solid rgba(139,92,246,.35);padding:3px 10px;border-radius:99px}
+.foot{color:#6f699b;font-size:13px;margin:8px 0 60px;line-height:1.6}
+.resume{margin:18px 0 0}
+.resume .chip{border-color:rgba(34,211,238,.4)}
+.track-top{display:flex;align-items:center;gap:14px;padding:20px 0 14px;flex-wrap:wrap}
+.track-top h2{margin:0;font-size:22px}
+.track-top .blurb{color:var(--mut);font-size:14px;margin:2px 0 0}
+.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 16px;
+  border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px}
+.ghost:hover{border-color:var(--vio)}
+.progress{flex:1;min-width:120px;height:8px;background:var(--panel);border-radius:99px;overflow:hidden}
+#progressFill{height:100%;background:linear-gradient(90deg,var(--vio),var(--cyn));width:0%;transition:width .3s}
+.track-body{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start;padding-bottom:60px}
+.lesson-nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;padding:10px}
+.litem{text-align:left;background:none;border:0;color:var(--mut);padding:9px 12px;border-radius:10px;
+  cursor:pointer;font-size:14px;font-family:inherit;width:100%}
+.litem:hover{color:var(--text)}
+.litem.active{background:var(--panel2);color:var(--text)}
+.litem.done .num{color:var(--ok)}
+.litem .num{font-family:'JetBrains Mono',monospace;font-size:12px;margin-right:8px}
+.lesson-main{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.lesson-main h2{margin:0 0 4px;font-size:24px}
+.lmeta{color:var(--mut);font-size:13px;margin:0 0 16px}
+.lesson-body p{line-height:1.7;color:#d9d5ee;margin:.7em 0;font-size:15.5px}
+.lesson-body ul{line-height:1.7;color:#d9d5ee;font-size:15.5px}
+code.k{background:#241f45;padding:1px 7px;border-radius:6px;font:12.5px 'JetBrains Mono',monospace;color:#c4b5fd}
+.banner{background:#2b2140;border:1px solid #4c3a7a;color:#d9ccff;padding:10px 14px;border-radius:10px;font-size:14px;margin:14px 0}
+.editor{margin-top:20px}
+.editor label.elabel{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:8px;font-weight:600}
+.editor textarea{width:100%;min-height:230px;background:#0a0918;color:#d8f1ff;border:1px solid var(--line);
+  border-radius:12px;padding:13px;font:13px/1.55 'JetBrains Mono',monospace;resize:vertical;tab-size:2}
+.editor textarea:focus{outline:2px solid rgba(139,92,246,.5)}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--vio);border:0;color:#fff;padding:10px 20px;border-radius:10px;cursor:pointer;
+  font-family:inherit;font-weight:600;font-size:14px}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:wait}
+.runnote{color:var(--mut);font-size:13px}
+.out{margin-top:14px}
+.out h4{margin:14px 0 6px;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em}
+.console{background:#0a0918;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;
+  max-height:260px;overflow:auto;font:13px/1.55 'JetBrains Mono',monospace;white-space:pre-wrap;color:#b7f0d8}
+.console .err{color:#fca5a5}
+.preview{width:100%;height:230px;background:#fff;border:1px solid var(--line);border-radius:12px;display:block}
+.check{margin-top:24px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.check h4{margin:0 0 4px;font-size:15px}
+.check .hint{color:var(--mut);font-size:13px;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer;font-family:inherit;font-size:14px}
+.opt:hover{border-color:var(--vio)}
+.opt.right{border-color:var(--ok);background:rgba(52,211,153,.08)}
+.opt.wrong{border-color:var(--bad);opacity:.75}
+.fb{margin-top:10px;font-size:14px;line-height:1.5}
+.fb.good{color:var(--ok)} .fb.bad{color:#fca5a5}
+.nextbar{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.donechip{color:var(--ok);font-size:14px;font-weight:600}
+.finish{margin-top:8px;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:16px;padding:26px;text-align:center}
+.finish h3{margin:0 0 6px} .finish p{color:var(--mut);margin:0 0 14px}
+@media(max-width:760px){
+  .track-body{grid-template-columns:1fr}
+  .lesson-nav{position:static;flex-direction:row;overflow-x:auto;padding:8px;gap:6px}
+  .litem{white-space:nowrap;width:auto}
+  .hero{padding:40px 0 20px}
+}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <button class="logo" id="logoBtn"><span class="dot" style="background:linear-gradient(135deg,#8b5cf6,#22d3ee)">&lt;/&gt;</span> code teacher</button>
+</header>
+<main class="wrap">
+  <section id="home">
+    <div class="hero">
+      <h1>Learn to code by <span class="grad">making real things</span></h1>
+      <p class="sub">Pick what you want to make. Get a step-by-step track with short lessons, a live editor that runs your code right on the page, and a quick check after every step. No installs, no setup.</p>
+    </div>
+    <div id="resumeBox" class="resume"></div>
+    <h2 class="sec">1 &middot; What do you want to make?</h2>
+    <div class="chips" id="goalChips"></div>
+    <h2 class="sec">2 &middot; Or just pick a language</h2>
+    <div class="cards" id="langCards"></div>
+    <p class="foot">Your progress saves in this browser automatically. Everything runs on your own device: the Python and Lua lessons load a small code engine from the internet the first time you press Run, then it stays loaded.</p>
+  </section>
+  <section id="track" hidden>
+    <div class="track-top">
+      <button class="ghost" id="backBtn">&larr; All tracks</button>
+      <div style="flex:1;min-width:180px">
+        <h2 id="trackTitle"></h2>
+        <p class="blurb" id="trackBlurb"></p>
+      </div>
+      <div class="progress"><div id="progressFill"></div></div>
+    </div>
+    <div class="track-body">
+      <nav id="lessonList" class="lesson-nav" aria-label="Lessons"></nav>
+      <main class="lesson-main" id="lessonMain"></main>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const TRACKS = {
+  web: {
+    id: "web", name: "HTML & CSS", color: "#8b5cf6", label: "HTML",
+    blurb: "The language of every website. By the end you will have built your own styled profile page.",
+    lessons: [
+      { t: "Your first page", mins: 5, lang: "web",
+        body: `<p>Every website you have ever visited is built on the same skeleton: <code class="k">HTML</code>. HTML is not really a programming language. It is a labeling system: you wrap your content in tags and the browser knows what each piece is.</p>
+<p>A tag looks like <code class="k">&lt;h1&gt;</code> and almost always has a closing partner <code class="k">&lt;/h1&gt;</code>. The slash means "this piece ends here".</p>
+<p>Press Run and look at the Preview panel. Then change the text, press Run again, and watch it update. That loop, write, run, adjust, is what coding feels like.</p>`,
+        code: `<!doctype html>
+<html>
+  <head>
+    <title>My first page</title>
+  </head>
+  <body>
+    <h1>Hello, world</h1>
+    <p>This is my first web page and I made it myself.</p>
+  </body>
+</html>`,
+        check: { q: "What does the <p> tag create?", opts: ["A paragraph of text", "A picture", "A link"], a: 0,
+          why: "<p> means paragraph. The browser adds space around it automatically." } },
+      { t: "Text, links and lists", mins: 6, lang: "web",
+        body: `<p>Three tags you will use constantly: <code class="k">&lt;h2&gt;</code> for section headings, <code class="k">&lt;strong&gt;</code> to make text bold inside a sentence, and <code class="k">&lt;a&gt;</code> to make a link. Links need an <code class="k">href</code> attribute, which is just extra info inside the tag.</p>
+<p><code class="k">&lt;ul&gt;</code> means unordered list. Each <code class="k">&lt;li&gt;</code> inside it becomes a bullet point.</p>`,
+        code: `<h2>Things I like</h2>
+<p>My favorite game is <strong>Roblox</strong> and I am learning to code.</p>
+<ul>
+  <li>Building stuff</li>
+  <li>Games</li>
+  <li>Music</li>
+</ul>
+<p>My favorite site is <a href="https://example.com">right here</a>.</p>`,
+        check: { q: "Which tag makes text a clickable link?", opts: ["<a>", "<li>", "<strong>"], a: 0,
+          why: "<a> is the anchor tag. Its href attribute says where the link goes." } },
+      { t: "Images", mins: 5, lang: "web",
+        body: `<p><code class="k">&lt;img&gt;</code> puts a picture on the page. It is a self-closing tag: no </img> needed. It takes two important attributes: <code class="k">src</code> (where the picture lives) and <code class="k">alt</code> (a text description).</p>
+<p>Alt text matters more than beginners expect. It is what screen readers say out loud for blind visitors, and what shows if the image fails to load.</p>`,
+        code: `<h2>My picture</h2>
+<img src="https://picsum.photos/id/1015/300/200" alt="A river between mountains" width="300">
+<p>The alt text describes the picture for anyone who cannot see it.</p>`,
+        check: { q: "What does alt text do?", opts: ["Describes the picture for people and screen readers that cannot see it", "Makes the picture load faster", "Adds a caption under the picture"], a: 0,
+          why: "Alt text is the accessibility description. Captions are separate, with <figure> and <figcaption>." } },
+      { t: "Colors with CSS", mins: 7, lang: "web",
+        body: `<p>HTML says <em>what</em> things are. CSS says <em>how they look</em>. CSS lives in a <code class="k">&lt;style&gt;</code> tag and works like this: pick a thing, then list its styles inside curly braces.</p>
+<p><code class="k">color</code> is text color, <code class="k">background</code> is the fill behind it. Colors can be names (red) or codes (#8b5cf6, which is a violet). A rule like <code class="k">.card { ... }</code> styles everything with <code class="k">class="card"</code>: classes let you style many things at once.</p>`,
+        code: `<style>
+  body { background: #1a1333; color: #f1edff; font-family: Arial; padding: 20px; }
+  h1 { color: #a78bfa; }
+  .card { background: #2a2150; padding: 14px; border-radius: 12px; }
+</style>
+
+<h1>Colors</h1>
+<div class="card">This box is styled with CSS.</div>`,
+        check: { q: "In CSS, color: changes...", opts: ["the color of the text", "the color of the background", "the size of the text"], a: 0,
+          why: "Text color is color:. Background color is background or background-color." } },
+      { t: "Boxes and layout", mins: 8, lang: "web",
+        body: `<p><code class="k">&lt;div&gt;</code> is a plain box with no style of its own, which makes it perfect for arranging things. Every layout you have ever seen on the web is boxes inside boxes.</p>
+<p>The magic line is <code class="k">display: flex</code>: it lines a div's children up side by side. <code class="k">gap</code> sets the space between them, <code class="k">padding</code> is space <em>inside</em> a box, and <code class="k">margin</code> is space <em>outside</em> it.</p>`,
+        code: `<style>
+  .row { display: flex; gap: 12px; }
+  .box { background: #7c5cff; color: white; padding: 16px; border-radius: 10px; flex: 1; }
+</style>
+<div class="row">
+  <div class="box">Left</div>
+  <div class="box">Middle</div>
+  <div class="box">Right</div>
+</div>`,
+        check: { q: "What does display: flex do?", opts: ["Lines its children up in a row", "Draws a border", "Makes the text bigger"], a: 0,
+          why: "Flexbox is the standard way to lay things out in a row or column. Try changing gap to 40 and rerunning." } },
+      { t: "Project: your profile page", mins: 10, lang: "web",
+        body: `<p>Everything from this track in one page: an image, headings, styled colors, a rounded card. This is a real page you could put online.</p>
+<p>Make it yours: swap the image, change the colors, add more list items. Breaking it and fixing it is the lesson.</p>`,
+        code: `<style>
+  body { background: #14102a; color: #eceaf6; font-family: Arial; padding: 24px; }
+  .profile { background: #221b45; border-radius: 16px; padding: 20px; max-width: 420px; }
+  h1 { color: #a78bfa; margin: 10px 0 4px; }
+  img { border-radius: 12px; }
+  .facts { color: #b9b2dd; }
+</style>
+<div class="profile">
+  <img src="https://picsum.photos/id/237/120/120" alt="A puppy avatar" width="120">
+  <h1>Your Name</h1>
+  <p class="facts">Learning to code, one lesson at a time.</p>
+  <ul>
+    <li>Favorite game: Roblox</li>
+    <li>Currently building: this page</li>
+  </ul>
+</div>`,
+        check: { q: "Everything a visitor actually sees lives inside...", opts: ["<body>", "<head>", "<title>"], a: 0,
+          why: "<head> holds settings like the page title; <body> holds everything visible." } }
+    ]
+  },
+  js: {
+    id: "js", name: "JavaScript", color: "#22d3ee", label: "JS",
+    blurb: "The language that makes websites think. Ends with a playable clicker game you write yourself.",
+    lessons: [
+      { t: "Variables: labeled boxes", mins: 5, lang: "js",
+        body: `<p>A variable is a labeled box that holds a value. You create one with <code class="k">let</code>, name it, and put something inside with <code class="k">=</code>.</p>
+<p>Text values (called strings) go in quotes. Numbers do not. <code class="k">console.log(...)</code> shows things in the Output panel: it is how your code talks to you while you build.</p>
+<p>Change the numbers and rerun. Prediction before Run is how you learn fast.</p>`,
+        code: `let player = "Alex"
+let coins = 25
+coins = coins + 5
+console.log(player)
+console.log(coins)`,
+        check: { q: "What does let coins = 25 do?", opts: ["Creates a box named coins holding the number 25", "Changes an existing coins variable to 25 later", "Prints 25 on the screen"], a: 0,
+          why: "let creates the box the first time. After that, plain coins = ... changes what is in it." } },
+      { t: "Making decisions", mins: 6, lang: "js",
+        body: `<p><code class="k">if</code> runs code only when a condition is true. The condition lives in parentheses; the code that runs lives in curly braces.</p>
+<p>Three comparisons you will use all day: <code class="k">&gt;</code> and <code class="k">&lt;</code> for bigger and smaller, and <code class="k">===</code> for "exactly equal". One <code class="k">=</code> puts a value in a box; three <code class="k">===</code> asks a question about it. Mixing them up is the most common beginner bug there is.</p>`,
+        code: `let energy = 30
+if (energy > 50) {
+  console.log("Ready to go")
+} else {
+  console.log("Need to recharge")
+}
+
+let name = "Alex"
+if (name === "Alex") {
+  console.log("Welcome back, Alex")
+}`,
+        check: { q: "What does === check?", opts: ["Two values are exactly equal", "One value is bigger than another", "A variable was created"], a: 0,
+          why: "=== asks 'are these the same?'. A single = would overwrite the variable instead of asking." } },
+      { t: "Loops: repeat without repeating", mins: 7, lang: "js",
+        body: `<p>Computers are happy to do the same thing a million times. That is what loops are for. A <code class="k">for</code> loop has three parts: start a counter, keep going while a condition is true, and add to the counter each time.</p>
+<p><code class="k">i++</code> is shorthand for <code class="k">i = i + 1</code>. A <code class="k">while</code> loop is the other kind: it just keeps going while its condition is true. Careful: if the condition never becomes false, the loop never ends.</p>`,
+        code: `for (let i = 1; i <= 5; i++) {
+  console.log("Push-up number " + i)
+}
+
+let hearts = 3
+while (hearts > 0) {
+  console.log("hearts left: " + hearts)
+  hearts = hearts - 1
+}`,
+        check: { q: "for (let i = 0; i < 3; i++) runs its block how many times?", opts: ["3 times", "2 times", "4 times"], a: 0,
+          why: "i takes the values 0, 1 and 2. The loop stops when i reaches 3, because 3 < 3 is false." } },
+      { t: "Functions: reusable machines", mins: 7, lang: "js",
+        body: `<p>A function is a machine you build once and use many times. Define it with <code class="k">function</code>, give it inputs (called parameters) in the parentheses, and hand a value back with <code class="k">return</code>.</p>
+<p>The big idea: defining a function does nothing visible. Calling it (writing its name with parentheses) runs it. <code class="k">greet("Sam")</code> is a call; the value it returns can be stored, printed, or passed straight into another call.</p>`,
+        code: `function greet(name) {
+  return "Hey " + name
+}
+
+let msg = greet("Sam")
+console.log(msg)
+console.log(greet("Robin"))
+
+function double(n) {
+  return n * 2
+}
+console.log(double(21))`,
+        check: { q: "What does return do?", opts: ["Hands a value back to whoever called the function", "Prints a value on the screen", "Stops the entire page"], a: 0,
+          why: "return hands the value back. console.log is the separate step that shows it." } },
+      { t: "Making pages react", mins: 8, lang: "js", html: true,
+        body: `<p>So far your code has run and vanished. Real programs wait for things to happen. <code class="k">document.querySelector("#hi")</code> finds an element on the page by its id, and <code class="k">addEventListener("click", ...)</code> tells the browser: when this is clicked, run this function.</p>
+<p>This lesson's editor shows both panels: the Preview has a real button you can click, and the Output shows what your code prints.</p>`,
+        code: `<button id="hi">Say hi</button>
+<p id="out"></p>
+<script>
+  const btn = document.querySelector("#hi")
+  const out = document.querySelector("#out")
+  btn.addEventListener("click", function () {
+    out.textContent = "Hi there!"
+  })
+<\/script>`,
+        check: { q: "document.querySelector(\"#hi\") does what?", opts: ["Finds the element with id hi so your code can use it", "Creates a new button named hi", "Deletes everything else on the page"], a: 0,
+          why: "The # means 'an id'. querySelector returns that element so you can change or listen to it." } },
+      { t: "Project: clicker game", mins: 12, lang: "js", html: true,
+        body: `<p>The entire loop of every incremental game ever made: player does something, a number changes, the screen shows the new number. You now know every piece: variables hold the score, addEventListener waits for the click, textContent updates the display.</p>
+<p>Your challenges, in order: make each click worth 5, add a second button that gives double points, and when the score passes 100, change the heading text to a victory message. You have the tools for all three.</p>`,
+        code: `<h2>Cookie clicker</h2>
+<button id="cookie">Grab the cookie</button>
+<p>Score: <span id="score">0</span></p>
+<script>
+  let score = 0
+  const scoreEl = document.querySelector("#score")
+  document.querySelector("#cookie").addEventListener("click", function () {
+    score = score + 1
+    scoreEl.textContent = score
+  })
+<\/script>`,
+        check: { q: "score = score + 1 does what?", opts: ["Adds 1 to whatever the score is right now", "Sets the score to exactly 1", "Checks whether the score is 1"], a: 0,
+          why: "The right side is computed first, then stored back into score. That is why it grows by one each click." } }
+    ]
+  },
+  py: {
+    id: "py", name: "Python", color: "#34d399", label: "PY",
+    blurb: "The friendliest general-purpose language. Automation, tools, bots, data. Ends with a dice-rolling program.",
+    lessons: [
+      { t: "Hello, Python", mins: 5, lang: "py",
+        body: `<p>Python was designed to read almost like English. No semicolons, no curly braces: you write <code class="k">name = value</code> and that is a variable. Strings go in quotes, numbers do not.</p>
+<p><code class="k">print(...)</code> shows things in the Output panel. It can take several values at once, separated by commas.</p>
+<p>One heads-up: <code class="k">input()</code> only works in a real terminal, not in this page editor, so these lessons use ready-made values instead.</p>`,
+        code: `name = "Alex"
+coins = 25
+print("Hello", name)
+print("coins:", coins + 5)`,
+        check: { q: "What does print(\"hi\") do?", opts: ["Shows hi in the output panel", "Saves hi in a variable", "Creates a file called hi"], a: 0,
+          why: "print displays values. Saving a value is the name = value line." } },
+      { t: "Decisions", mins: 6, lang: "py",
+        body: `<p>Python decides with <code class="k">if</code> and <code class="k">else</code>, same idea as every language. The unusual part: Python uses <em>indentation</em> instead of braces. The lines indented under <code class="k">if</code> belong to it. When the indentation stops, the block is over.</p>
+<p>That is why Python programmers are obsessive about spacing: four spaces per level is the tradition. <code class="k">==</code> asks if two values are equal; a single <code class="k">=</code> stores a value.</p>`,
+        code: `energy = 30
+if energy > 50:
+    print("Ready to go")
+else:
+    print("Need to recharge")
+
+name = "Alex"
+if name == "Alex":
+    print("Welcome back")`,
+        check: { q: "How does Python know a block of code ended?", opts: ["The indented lines stop", "It sees a closing brace }", "It sees the word end"], a: 0,
+          why: "Indentation is the structure in Python. Extra or missing spaces genuinely change what the program does." } },
+      { t: "Loops", mins: 7, lang: "py",
+        body: `<p><code class="k">for i in range(1, 6)</code> counts from 1 up to (but not including) 6. Python's range is top-exclusive, which trips everyone exactly once.</p>
+<p><code class="k">while</code> keeps going as long as its condition is true, so something inside the loop has to move it toward being false. Here <code class="k">hearts = hearts - 1</code> is that something.</p>`,
+        code: `for i in range(1, 6):
+    print("Push-up number", i)
+
+hearts = 3
+while hearts > 0:
+    print("hearts left:", hearts)
+    hearts = hearts - 1`,
+        check: { q: "range(1, 4) counts through which numbers?", opts: ["1, 2, 3", "1, 2, 3, 4", "0, 1, 2, 3"], a: 0,
+          why: "The start is included, the stop is not. range(1, 4) gives 1, 2, 3." } },
+      { t: "Lists", mins: 6, lang: "py",
+        body: `<p>A list holds several values in order, in square brackets. <code class="k">append</code> adds to the end, <code class="k">len</code> tells you how many there are, and a for loop can walk through every item without any counting.</p>
+<p>Positions start at 0, so <code class="k">loot[0]</code> is the first item. Almost every language does it this way; it feels weird for about a day.</p>`,
+        code: `loot = ["sword", "shield", "potion"]
+loot.append("gem")
+print(len(loot), "items")
+for item in loot:
+    print("-", item)
+print("first item:", loot[0])`,
+        check: { q: "loot[0] gets you...", opts: ["the first item", "the last item", "the number of items"], a: 0,
+          why: "Indexes start at 0. The last item of a list called loot is loot[len(loot) - 1]." } },
+      { t: "Functions", mins: 7, lang: "py",
+        body: `<p><code class="k">def</code> defines a function: a named machine that takes inputs and hands back a result with <code class="k">return</code>. Everything indented under the def line belongs to the function.</p>
+<p>Like in JavaScript, defining does nothing on its own. You run a function by calling it. This is the shape of almost every real Python program: small functions doing one job each.</p>`,
+        code: `def greet(name):
+    return "Hey " + name
+
+msg = greet("Sam")
+print(msg)
+print(greet("Robin"))
+
+def double(n):
+    return n * 2
+
+print(double(21))`,
+        check: { q: "def greet(name): starts...", opts: ["a function you can call later", "a list of names", "a loop that greets everyone"], a: 0,
+          why: "def defines a function. The call, greet(\"Sam\"), is what actually runs it." } },
+      { t: "Project: dice roller", mins: 10, lang: "py",
+        body: `<p><code class="k">import random</code> loads a toolkit of chance commands that ships with Python. Then <code class="k">random.randint(1, 6)</code> rolls a die: a whole number from 1 to 6, inclusive on both ends.</p>
+<p>Your challenges: roll until the total is 15 or more (a while loop around the rolls), and print JACKPOT when all three dice land on 6. Everything you need is in lessons 2, 3 and 5.</p>`,
+        code: `import random
+
+print("Rolling 3 dice:")
+total = 0
+for i in range(3):
+    roll = random.randint(1, 6)
+    print("dice", i + 1, "=", roll)
+    total = total + roll
+
+print("total:", total)`,
+        check: { q: "What does import random do?", opts: ["Loads a toolkit of random-related commands so randint works", "Creates random numbers automatically", "Turns Python into random mode"], a: 0,
+          why: "import pulls in a library of extra commands. random.randint is one of the commands inside it." } }
+    ]
+  },
+  lua: {
+    id: "lua", name: "Lua", color: "#f59e0b", label: "LUA",
+    blurb: "The language Roblox is scripted in. Ends with you creating parts and making them react in Roblox Studio.",
+    lessons: [
+      { t: "Hello, Lua", mins: 5, lang: "lua",
+        body: `<p>Lua is the language inside Roblox. If you learn it here, Studio will feel familiar on day one. <code class="k">local</code> creates a variable, <code class="k">print</code> shows values in the Output panel, and text goes in quotes.</p>
+<p>This page editor speaks plain Lua: perfect for practicing the language itself. The Roblox-specific powers arrive in lesson 5, where you will need Studio to run them.</p>`,
+        code: `local player = "Alex"
+local coins = 25
+coins = coins + 5
+print("Hello", player)
+print("coins:", coins)`,
+        check: { q: "What does local do?", opts: ["Creates a variable that lives in this script", "Prints a value", "Deletes a variable"], a: 0,
+          why: "local keeps the variable scoped to where you made it. In small scripts, always start with local." } },
+      { t: "Decisions", mins: 6, lang: "lua",
+        body: `<p>Lua branches with <code class="k">if ... then ... else ... end</code>. The <code class="k">then</code> and the <code class="k">end</code> are mandatory: every block opens with then and closes with end. It reads a bit like English, which is one of Lua's charms.</p>
+<p>Comparisons: <code class="k">&gt;</code>, <code class="k">&lt;</code>, and <code class="k">==</code> for equal. Two equals for a question, one for storing.</p>`,
+        code: `local energy = 30
+if energy > 50 then
+  print("Ready to go")
+else
+  print("Need to recharge")
+end`,
+        check: { q: "Every if block in Lua ends with...", opts: ["end", "}", ";"], a: 0,
+          why: "Lua has no braces for blocks. end closes if, for, while and function blocks alike." } },
+      { t: "Loops", mins: 6, lang: "lua",
+        body: `<p><code class="k">for i = 1, 5 do</code> counts from 1 to 5, and this time the top IS included: five runs, not four. Lua likes you.</p>
+<p>The while loop works like everywhere else: keep going while the condition is true, and make sure something inside moves toward false.</p>`,
+        code: `for i = 1, 5 do
+  print("Push-up number", i)
+end
+
+local hearts = 3
+while hearts > 0 do
+  print("hearts left:", hearts)
+  hearts = hearts - 1
+end`,
+        check: { q: "for i = 1, 5 do runs its block how many times?", opts: ["5 times", "4 times", "6 times"], a: 0,
+          why: "Both ends are included in Lua: 1, 2, 3, 4, 5. Different from Python and JS, worth remembering." } },
+      { t: "Functions and .. ", mins: 6, lang: "lua",
+        body: `<p>Functions look like the ones you already know, with one Lua twist: you glue text together with <code class="k">..</code> (two dots), not <code class="k">+</code>. The plus sign stays for numbers only.</p>
+<p><code class="k">local function</code> is the usual way to define one inside a script. Call it by name with parentheses, exactly as before.</p>`,
+        code: `local function greet(name)
+  return "Hey " .. name
+end
+
+print(greet("Sam"))
+print(greet("Robin"))
+
+local function double(n)
+  return n * 2
+end
+print(double(21))`,
+        check: { q: "In Lua, .. does what?", opts: ["Glues two pieces of text together", "Adds two numbers", "Repeats a line"], a: 0,
+          why: ".. is Lua's string joiner: \"Hey \" .. name builds one text out of two." } },
+      { t: "Your first Roblox script", mins: 9, lang: "lua", runnable: false,
+        banner: "This one needs Roblox Studio to run: the browser editor only speaks plain Lua, and parts like Instance.new live inside Roblox. Read the lines here, then paste it into a Script inside a Part in Studio.",
+        body: `<p>Everything in a Roblox game is an <em>Instance</em>: a part, a script, a GUI element. Your scripts create them and change them. <code class="k">Instance.new("Part")</code> builds a brand new part; every line after that customizes it; <code class="k">part.Parent = workspace</code> is the moment it appears in the world.</p>
+<p><code class="k">Vector3.new(x, y, z)</code> is a 3D position or size. <code class="k">Color3.fromRGB(r, g, b)</code> is a color, 0 to 255 per channel. <code class="k">Anchored = true</code> stops the part falling through the map.</p>`,
+        code: `-- Put this in a Script inside a Part in Roblox Studio
+local part = Instance.new("Part")
+part.Size = Vector3.new(4, 1, 4)
+part.Position = Vector3.new(0, 10, 0)
+part.Color = Color3.fromRGB(139, 92, 246)
+part.Anchored = true
+part.Parent = workspace
+print("Part created!")`,
+        check: { q: "Instance.new(\"Part\") does what?", opts: ["Creates a brand new part you can then customize", "Finds a part that already exists", "Deletes a part"], a: 0,
+          why: "It builds a fresh Part in memory. It only appears in the game world once you set its Parent." } },
+      { t: "Make it react", mins: 9, lang: "lua", runnable: false,
+        banner: "Studio again for this one: Touched is a Roblox event, so the browser editor cannot fire it. Paste it into a Script inside a Part and jump on the part in play mode.",
+        body: `<p>Games are made of events: when something happens, run this code. <code class="k">part.Touched:Connect(function ... end)</code> says exactly that: every time something touches the part, run the function.</p>
+<p>The function receives <code class="k">hit</code>, whatever touched the part. We check whether it belongs to a player, then react: here we print their name and repaint the part. Change the color values, or make it print something rude-but-friendly. Your first event-driven Roblox code.</p>`,
+        code: `-- Script inside a Part in Roblox Studio
+local part = script.Parent
+
+part.Touched:Connect(function(hit)
+  local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+  if player then
+    print(player.Name .. " stepped on it!")
+    part.Color = Color3.fromRGB(34, 211, 238)
+  end
+end)`,
+        check: { q: ".Touched:Connect(...) runs its function...", opts: ["whenever something touches the part", "once, when the game loads", "when a player presses a key"], a: 0,
+          why: "Connect wires your function to the event. It can fire many times, once per touch." } }
+    ]
+  }
+};
+
+const GOALS = [
+  { label: "A website", sub: "pages that look good", track: "web" },
+  { label: "A game", sub: "playable in the browser", track: "js" },
+  { label: "A Roblox script", sub: "parts, events, Studio", track: "lua" },
+  { label: "Bots and automation", sub: "tools that do work for you", track: "py" },
+  { label: "Just exploring", sub: "show me everything", track: null }
+];
+
+const KEY = "codeteacher-progress-v1";
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { progress = {}; }
+function saveProgress() { try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch (e) {} }
+function doneCount(tid) { return (progress[tid] || []).filter(Boolean).length; }
+
+const $ = (s, el) => (el || document).querySelector(s);
+const homeEl = $("#home"), trackEl = $("#track");
+let CUR = null;
+
+/* ---------- home ---------- */
+function renderHome() {
+  const chips = $("#goalChips");
+  chips.innerHTML = "";
+  GOALS.forEach(g => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.innerHTML = g.label + "<small>" + g.sub + "</small>";
+    b.onclick = () => { if (g.track) openTrack(g.track); else $("#langCards").scrollIntoView({ behavior: "smooth" }); };
+    chips.appendChild(b);
+  });
+  const cards = $("#langCards");
+  cards.innerHTML = "";
+  Object.values(TRACKS).forEach(t => {
+    const c = document.createElement("button");
+    c.className = "card";
+    c.innerHTML =
+      '<span class="dot" style="background:' + t.color + '33;border:1px solid ' + t.color + ';color:' + t.color + '">' + t.label + "</span>" +
+      "<h3>" + t.name + "</h3><p>" + t.blurb + "</p>" +
+      '<span class="badge">' + t.lessons.length + " lessons</span>";
+    c.onclick = () => openTrack(t.id);
+    cards.appendChild(c);
+  });
+  const rb = $("#resumeBox");
+  rb.innerHTML = "";
+  const withProgress = Object.values(TRACKS).filter(t => doneCount(t.id) > 0 && doneCount(t.id) < t.lessons.length);
+  if (withProgress.length) {
+    const t = withProgress[0];
+    const firstOpen = t.lessons.findIndex((l, i) => !(progress[t.id] || [])[i]);
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.innerHTML = "Continue " + t.name + " <small>lesson " + (firstOpen + 1) + " of " + t.lessons.length + "</small>";
+    b.onclick = () => openTrack(t.id, firstOpen);
+    rb.appendChild(b);
+  }
+}
+
+/* ---------- track view ---------- */
+function openTrack(tid, idx) {
+  CUR = { t: tid, i: (typeof idx === "number") ? idx : firstOpenIndex(tid) };
+  const t = TRACKS[tid];
+  $("#trackTitle").textContent = t.name;
+  $("#trackBlurb").textContent = t.blurb;
+  homeEl.hidden = true; trackEl.hidden = false;
+  window.scrollTo({ top: 0 });
+  history.replaceState(null, "", "#" + tid);
+  renderNav(); renderLesson();
+}
+function firstOpenIndex(tid) {
+  const p = progress[tid] || [];
+  const i = TRACKS[tid].lessons.findIndex((l, k) => !p[k]);
+  return i < 0 ? 0 : i;
+}
+function goHome() {
+  trackEl.hidden = true; homeEl.hidden = false;
+  history.replaceState(null, "", "#");
+  renderHome();
+}
+$("#backBtn").onclick = goHome;
+$("#logoBtn").onclick = goHome;
+
+function renderNav() {
+  const t = TRACKS[CUR.t], nav = $("#lessonList"), p = progress[CUR.t] || [];
+  nav.innerHTML = "";
+  t.lessons.forEach((l, i) => {
+    const b = document.createElement("button");
+    b.className = "litem" + (i === CUR.i ? " active" : "") + (p[i] ? " done" : "");
+    b.innerHTML = '<span class="num">' + String(i + 1).padStart(2, "0") + "</span>" + l.t;
+    b.onclick = () => { CUR.i = i; renderNav(); renderLesson(); window.scrollTo({ top: 0 }); };
+    nav.appendChild(b);
+  });
+  $("#progressFill").style.width = Math.round(100 * doneCount(CUR.t) / t.lessons.length) + "%";
+}
+
+function renderLesson() {
+  const t = TRACKS[CUR.t], les = t.lessons[CUR.i], main = $("#lessonMain");
+  main.innerHTML = "";
+  const p = progress[CUR.t] || [];
+
+  const h = document.createElement("h2");
+  h.textContent = (CUR.i + 1) + ". " + les.t;
+  const meta = document.createElement("p");
+  meta.className = "lmeta";
+  meta.textContent = "Lesson " + (CUR.i + 1) + " of " + t.lessons.length + " \u00b7 about " + les.mins + " min" + (p[CUR.i] ? " \u00b7 completed" : "");
+  main.appendChild(h); main.appendChild(meta);
+
+  if (les.banner) { const b = document.createElement("div"); b.className = "banner"; b.textContent = les.banner; main.appendChild(b); }
+  const body = document.createElement("div");
+  body.className = "lesson-body"; body.innerHTML = les.body;
+  main.appendChild(body);
+
+  let ed = null;
+  if (les.runnable !== false) { ed = buildEditor(les); main.appendChild(ed); }
+
+  main.appendChild(buildCheck(les, () => { markDone(); }));
+
+  const bar = document.createElement("div");
+  bar.className = "nextbar";
+  const left = document.createElement("span");
+  left.className = "donechip";
+  left.textContent = p[CUR.i] ? "Lesson completed" : "";
+  const right = document.createElement("div");
+  right.style.display = "flex"; right.style.gap = "10px";
+  const prev = document.createElement("button");
+  prev.className = "ghost"; prev.textContent = "Previous";
+  prev.disabled = CUR.i === 0;
+  prev.onclick = () => { CUR.i--; renderNav(); renderLesson(); window.scrollTo({ top: 0 }); };
+  right.appendChild(prev);
+  if (CUR.i < t.lessons.length - 1) {
+    const next = document.createElement("button");
+    next.className = "btn"; next.textContent = "Next lesson \u2192";
+    next.onclick = () => { CUR.i++; renderNav(); renderLesson(); window.scrollTo({ top: 0 }); };
+    right.appendChild(next);
+  }
+  bar.appendChild(left); bar.appendChild(right);
+  main.appendChild(bar);
+
+  if (ed) ed.querySelector("textarea").value = les.code;
+}
+
+function markDone() {
+  if (!progress[CUR.t]) progress[CUR.t] = [];
+  progress[CUR.t][CUR.i] = true;
+  saveProgress(); renderNav();
+}
+
+/* ---------- editor ---------- */
+const BRIDGE = '<script>(function(){function s(t,a){parent.postMessage({ct:1,t:t,a:a},"*")}["log","warn","error"].forEach(function(k){console[k]=function(){s(k,[].map.call(arguments,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}))}});window.onerror=function(m){s("error",[String(m)])}})()<\/script>';
+
+function buildEditor(les) {
+  const ed = document.createElement("div");
+  ed.className = "editor";
+  ed.innerHTML =
+    '<label class="elabel">Live editor: change it, press Run</label>' +
+    '<textarea spellcheck="false" aria-label="Code editor"></textarea>' +
+    '<div class="row"><button class="btn run">Run code</button><button class="ghost reset">Reset</button><span class="runnote"></span></div>' +
+    '<div class="out"><h4>Output</h4><div class="console"><span style="color:#6f699b">nothing yet \u2014 press Run</span></div>' +
+    '<h4 class="pv-h" hidden>Preview</h4><iframe class="preview" sandbox="allow-scripts allow-modals" hidden></iframe></div>';
+  const ta = ed.querySelector("textarea");
+  const run = ed.querySelector(".run");
+  const note = ed.querySelector(".runnote");
+  const cons = ed.querySelector(".console");
+  const pv = ed.querySelector(".preview");
+  const pvH = ed.querySelector(".pv-h");
+
+  function out(text, kind) {
+    if (cons.dataset.fresh !== "1") { cons.textContent = ""; cons.dataset.fresh = "1"; }
+    const line = document.createElement("div");
+    if (kind === "error") line.className = "err";
+    line.textContent = text;
+    cons.appendChild(line);
+    cons.scrollTop = cons.scrollHeight;
+  }
+  ed._out = out;
+
+  function clearOut() { cons.textContent = ""; cons.dataset.fresh = "1"; }
+
+  function runWeb() {
+    let code = ta.value;
+    let html;
+    if (les.lang === "js" && !/^\s*</.test(code)) {
+      html = '<!doctype html><html><head><meta charset="utf-8"></head><body>' + BRIDGE + "<script>" + code + "\n<\/script></body></html>";
+    } else {
+      const headIdx = code.search(/<head[\s>]/i);
+      html = headIdx >= 0 ? code.slice(0, code.indexOf(">", headIdx) + 1) + BRIDGE + code.slice(code.indexOf(">", headIdx) + 1) : BRIDGE + code;
+    }
+    pv.hidden = false; pvH.hidden = false;
+    pv.srcdoc = html;
+  }
+
+  async function runPy() {
+    note.textContent = "loading Python engine (first run takes a moment)…";
+    try {
+      if (!window.__ctPy) {
+        await new Promise((res, rej) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js";
+          s.onload = res; s.onerror = () => rej(new Error("could not load"));
+          document.head.appendChild(s);
+        });
+        window.__ctPy = await loadPyodide();
+        window.__ctPy.setStdout({ batched: (t) => out(t) });
+        window.__ctPy.setStderr({ batched: (t) => out(t, "error") });
+      }
+      note.textContent = "";
+      await window.__ctPy.runPythonAsync(ta.value);
+    } catch (e) {
+      note.textContent = "";
+      out(e && e.message ? String(e.message).split("\n").slice(-3).join("\n") : "Python failed to run", "error");
+    }
+  }
+
+  function runLua() {
+    note.textContent = "loading Lua engine…";
+    const start = () => {
+      note.textContent = "";
+      try {
+        const f = window.fengari;
+        const L = f.lauxlib.luaL_newstate();
+        f.lualib.luaL_openlibs(L);
+        f.interop.push(L, (s) => out(String(s)));
+        f.lauxlib.lua_setglobal(L, f.to_luastring("__write"));
+        const prelude =
+          'local __w = __write\n' +
+          'local function p(...)\n' +
+          '  local t = {}\n' +
+          '  for i = 1, select("#", ...) do t[i] = tostring(select(i, ...)) end\n' +
+          '  __w(table.concat(t, "\\t"))\n' +
+          'end\n' +
+          'print = p\n' +
+          'local ok, err = pcall(function()\n' + ta.value + '\nend)\n' +
+          'if not ok then __w("Lua error: " .. tostring(err)) end\n';
+        const rc = f.lauxlib.luaL_dostring(L, f.to_luastring(prelude));
+        if (rc !== 0) {
+          let msg = "Lua failed to run";
+          try { msg = f.interop.tojsstring(f.lua.lua_tolstring(L, -1)); } catch (e2) {}
+          out(msg, "error");
+        }
+      } catch (e) { out("Lua engine failed: " + e.message, "error"); }
+    };
+    if (window.fengari) { start(); return; }
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/fengari-web@0.1.4/dist/fengari-web.js";
+    s.onload = start;
+    s.onerror = () => { note.textContent = ""; out("could not load the Lua engine (check your internet)", "error"); };
+    document.head.appendChild(s);
+  }
+
+  run.onclick = () => {
+    clearOut();
+    note.textContent = "";
+    if (les.lang === "web" || les.lang === "js") runWeb();
+    else if (les.lang === "py") runPy();
+    else runLua();
+  };
+  ed.querySelector(".reset").onclick = () => { ta.value = les.code; clearOut(); note.textContent = "reset to the original"; setTimeout(() => { note.textContent = ""; }, 1500); };
+  return ed;
+}
+
+window.addEventListener("message", (e) => {
+  if (!e.data || e.data.ct !== 1) return;
+  const cons = $("#lessonMain .console");
+  if (!cons) return;
+  const line = document.createElement("div");
+  if (e.data.t === "error") line.className = "err";
+  line.textContent = (e.data.a || []).join(" ");
+  cons.appendChild(line);
+  cons.scrollTop = cons.scrollHeight;
+});
+
+/* ---------- checks ---------- */
+function buildCheck(les, onCorrect) {
+  const box = document.createElement("div");
+  box.className = "check";
+  const q = document.createElement("h4"); q.textContent = "Quick check: " + les.check.q;
+  const hint = document.createElement("p"); hint.className = "hint"; hint.textContent = "Pick an answer. You will see why right or wrong.";
+  box.appendChild(q); box.appendChild(hint);
+  const fb = document.createElement("div"); fb.className = "fb";
+  les.check.opts.forEach((optText, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = optText;
+    b.onclick = () => {
+      if (i === les.check.a) {
+        b.classList.add("right");
+        fb.className = "fb good";
+        fb.textContent = "Correct. " + les.check.why;
+        box.querySelectorAll(".opt").forEach(o => { o.disabled = true; });
+        onCorrect();
+      } else {
+        b.classList.add("wrong");
+        fb.className = "fb bad";
+        fb.textContent = "Not quite. Try another answer.";
+      }
+    };
+    box.appendChild(b);
+  });
+  box.appendChild(fb);
+  return box;
+}
+
+/* ---------- boot ---------- */
+renderHome();
+if (location.hash && TRACKS[location.hash.slice(1)]) openTrack(location.hash.slice(1));
+</script>
+</body>
+</html>
